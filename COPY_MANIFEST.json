@@ -192,17 +192,17 @@
     },
     {
       "source": "VEXcode AIM/images/使用说明.txt",
-      "destination": "vex_aim/images/README.txt",
+      "destination": "vex_aim/images/README.md",
       "source_sha256": "157da2a93e6754229309c72228f1d0e4c4c6603601c9e48f51c9c94a01c2af65",
-      "destination_sha256": "615aa8665992601de902f962d2c04bde84662112a6e364a4875779cf6a4d0c03",
-      "adjustment": "Renamed guide to ASCII and updated local project/guide paths"
+      "destination_sha256": "5ffa729be483eb5cd95df198f9fec418040c731368da1dd66361b4e7fabf8a25",
+      "adjustment": "Renamed guide to ASCII and updated local project/guide paths; converted to expanded English Markdown documentation"
     },
     {
       "source": "VEXcode AIM/sounds/使用说明.txt",
-      "destination": "vex_aim/sounds/README.txt",
+      "destination": "vex_aim/sounds/README.md",
       "source_sha256": "48d968ea805ecff8350df87836a27c4a8270818641899a6575617cdeb7647882",
-      "destination_sha256": "a16ab36d0e40f1a022a92daf46f034c4af7e5a0b84a79369317f2f9ee23d3c1d",
-      "adjustment": "Renamed guide to ASCII and updated local voice names to sound1.mp3 through sound8.mp3"
+      "destination_sha256": "b3ea6777d612dd7374ca72d13c0ec70df95d096981e7d134b1e086df496f2401",
+      "adjustment": "Renamed guide to ASCII and updated local voice names to sound1.mp3 through sound8.mp3; converted to expanded English Markdown documentation"
     },
     {
       "source": "04 固件/receiving_zone_ir/receiving_zone_ir.ino",
@@ -213,10 +213,10 @@
     },
     {
       "source": "04 固件/receiving_zone_ir/使用说明.txt",
-      "destination": "firmware/receiving_zone_ir/README.txt",
+      "destination": "firmware/receiving_zone_ir/README.md",
       "source_sha256": "af45f60d71d140de4b6224d2ad589b48684307f2f6175e006bfef7e493980b87",
-      "destination_sha256": "dd93fcae36fc3391de397ad8ad37aa3ab405a06094a7483a58e26aa585ca9c8d",
-      "adjustment": "Renamed guide to ASCII; removed the obsolete test-folder command from the standalone runtime copy"
+      "destination_sha256": "deb31278869bea506d645b3270ad846c1e9966bcfffc89b746eda0e7d74f3c51",
+      "adjustment": "Renamed guide to ASCII; removed the obsolete test-folder command from the standalone runtime copy; converted to expanded English Markdown documentation"
     }
   ]
 }
