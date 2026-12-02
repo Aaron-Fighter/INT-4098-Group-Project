@@ -1,0 +1,5 @@
+# Dependencies used by the current trial dashboard.
+websocket-client==1.9.2
+pyserial==3.5
+pillow==13.0.0
+-e .

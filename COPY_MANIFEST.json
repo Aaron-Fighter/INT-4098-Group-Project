@@ -1,0 +1,222 @@
+{
+  "purpose": "Organized working copy; original files are retained.",
+  "files": [
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/routine_app_v3_3_trial.py",
+      "destination": "desktop_app/routine_app_v3_3_trial.py",
+      "source_sha256": "0cfad3e7c57de566acb3e2a2dd46db143e5761b08d804a62e576e49e6a306499",
+      "destination_sha256": "0cfad3e7c57de566acb3e2a2dd46db143e5761b08d804a62e576e49e6a306499",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/LICENSE",
+      "destination": "desktop_app/LICENSE",
+      "source_sha256": "3ac7e0d3ef720fd3fbd6fea121e0809ae16a17ebb7e982160b64f1bcf43266bb",
+      "destination_sha256": "3ac7e0d3ef720fd3fbd6fea121e0809ae16a17ebb7e982160b64f1bcf43266bb",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/dashboard_settings.json",
+      "destination": "desktop_app/dashboard_settings.json",
+      "source_sha256": "bed3d69c1792e6db89543aafffe3a3ea8d7a7bd300ed66a54e91f802d9eb20e4",
+      "destination_sha256": "bed3d69c1792e6db89543aafffe3a3ea8d7a7bd300ed66a54e91f802d9eb20e4",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/vex/__init__.py",
+      "destination": "desktop_app/vex/__init__.py",
+      "source_sha256": "be3016f33178870a963c20ba306811c7240e507dacb5440c330f44afce6dc6f8",
+      "destination_sha256": "be3016f33178870a963c20ba306811c7240e507dacb5440c330f44afce6dc6f8",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/vex/aim.py",
+      "destination": "desktop_app/vex/aim.py",
+      "source_sha256": "d1c0d41db7cced5d187241b6dda661c5f6878344b69b58010f15813f4714a205",
+      "destination_sha256": "d1c0d41db7cced5d187241b6dda661c5f6878344b69b58010f15813f4714a205",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/vex/settings.json",
+      "destination": "desktop_app/vex/settings.json",
+      "source_sha256": "6a0ba2b6aabc9d6bacad95c48bcf40833a6dbb020b43e363deeb9038f5247433",
+      "destination_sha256": "6a0ba2b6aabc9d6bacad95c48bcf40833a6dbb020b43e363deeb9038f5247433",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/vex/settings.py",
+      "destination": "desktop_app/vex/settings.py",
+      "source_sha256": "458f6c6612fb21d851ffb2b3dafbffa6470a80a834d1fa5626428835029abff7",
+      "destination_sha256": "458f6c6612fb21d851ffb2b3dafbffa6470a80a834d1fa5626428835029abff7",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/vex/vex_globals.py",
+      "destination": "desktop_app/vex/vex_globals.py",
+      "source_sha256": "b6b95f9e12ceaa0bf084addebfadddf80d1e597b8af383161a8d1648b0524cad",
+      "destination_sha256": "b6b95f9e12ceaa0bf084addebfadddf80d1e597b8af383161a8d1648b0524cad",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/vex/vex_messages.py",
+      "destination": "desktop_app/vex/vex_messages.py",
+      "source_sha256": "7f67fbeca101b6119be14cb12959762380933bb150214798ee94c5aa412761a8",
+      "destination_sha256": "7f67fbeca101b6119be14cb12959762380933bb150214798ee94c5aa412761a8",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/vex/vex_types.py",
+      "destination": "desktop_app/vex/vex_types.py",
+      "source_sha256": "65003ae9a2b050ee997fd0a460ec10860a1a72c68926aba98323f66320ea0da1",
+      "destination_sha256": "65003ae9a2b050ee997fd0a460ec10860a1a72c68926aba98323f66320ea0da1",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/vex/vex_util.py",
+      "destination": "desktop_app/vex/vex_util.py",
+      "source_sha256": "c5c05e92c35b0ea33d24683fffabc39a2c5ade77c277809773dc1a72f4eaff92",
+      "destination_sha256": "c5c05e92c35b0ea33d24683fffabc39a2c5ade77c277809773dc1a72f4eaff92",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/README.md",
+      "destination": "desktop_app/README_UPSTREAM.md",
+      "source_sha256": "0af1ae4f5f08d7d87d18335d03f251bd8311e285fb194823e7823f57a96bf435",
+      "destination_sha256": "0af1ae4f5f08d7d87d18335d03f251bd8311e285fb194823e7823f57a96bf435",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/environment.yml",
+      "destination": "desktop_app/environment.yml",
+      "source_sha256": "58af071ddb89d92e585898ff1f752de6aae04681a5d04b17f5f4258942692c57",
+      "destination_sha256": "2adcacb7755ada69ed850e1d574caf9db661aef55980933b0e5106dee17d8b39",
+      "adjustment": "Removed machine-specific Conda prefix and remote vex requirement; install the bundled source with pip -e ."
+    },
+    {
+      "source": "01 项目运行/AIM_Websocket_Library-main/setup.py",
+      "destination": "desktop_app/setup.py",
+      "source_sha256": "f1ff756f5f9e9f9a6a44eea96822a502966ec55498deceaa5171b2eb7f2d3dc8",
+      "destination_sha256": "26208169435a73313dc33348db8b61f1989db13c1b9b5110251f42a8a6958eaf",
+      "adjustment": "Fixed discovery of the bundled vex package and included its required settings.json"
+    },
+    {
+      "source": "VEXcode AIM/INT4098.aimpython",
+      "destination": "vex_aim/INT4098.aimpython",
+      "source_sha256": "b88ac4c4ece4bc7dd2aa1fbd51245044eed4569f4b8370105c34788ab7761666",
+      "destination_sha256": "b88ac4c4ece4bc7dd2aa1fbd51245044eed4569f4b8370105c34788ab7761666",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/images/forward.png",
+      "destination": "vex_aim/images/forward.png",
+      "source_sha256": "2f61e1c0e5a84c8ffd6473cf1a11b870ca90d10775f8be142f7be7ad7cda841c",
+      "destination_sha256": "2f61e1c0e5a84c8ffd6473cf1a11b870ca90d10775f8be142f7be7ad7cda841c",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/images/left.png",
+      "destination": "vex_aim/images/left.png",
+      "source_sha256": "4bca3526e4a0d4d4cc36ba636bae08e874dc46046d9be397fb001f5b04288786",
+      "destination_sha256": "4bca3526e4a0d4d4cc36ba636bae08e874dc46046d9be397fb001f5b04288786",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/images/right.png",
+      "destination": "vex_aim/images/right.png",
+      "source_sha256": "81f66b3659195fab54ce0220f699ae1902f0488a3eb376a021d0c18b27654379",
+      "destination_sha256": "81f66b3659195fab54ce0220f699ae1902f0488a3eb376a021d0c18b27654379",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/sounds/1-Please-show-me-the-blue-barrel.mp3",
+      "destination": "vex_aim/sounds/sound1.mp3",
+      "source_sha256": "653ceac80a04ca52c1562a1bd6fa1ebbccb6e79a7f808f822b48fd32fb556952",
+      "destination_sha256": "653ceac80a04ca52c1562a1bd6fa1ebbccb6e79a7f808f822b48fd32fb556952",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/sounds/2-Blue-barrel-found!.mp3",
+      "destination": "vex_aim/sounds/sound2.mp3",
+      "source_sha256": "fdbf4bd424e7775538022874d7713d148c7151d4b0a5e78ec42bf333e7cfc397",
+      "destination_sha256": "fdbf4bd424e7775538022874d7713d148c7151d4b0a5e78ec42bf333e7cfc397",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/sounds/3-Place-your-tags,-then-tap-my-screen-to-start.mp3",
+      "destination": "vex_aim/sounds/sound3.mp3",
+      "source_sha256": "9c1eacf08cc87873bf26bad4005990ee9b8a7e4a75d8606aa83688611d2cd47c",
+      "destination_sha256": "9c1eacf08cc87873bf26bad4005990ee9b8a7e4a75d8606aa83688611d2cd47c",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/sounds/4-Starting-now.-Watch-me-collect-the-blue-barrel.mp3",
+      "destination": "vex_aim/sounds/sound4.mp3",
+      "source_sha256": "a5fe3f2b07582d37bd095b7d3bb4cf997b944dadae0355e11d6e8a981c494172",
+      "destination_sha256": "a5fe3f2b07582d37bd095b7d3bb4cf997b944dadae0355e11d6e8a981c494172",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/sounds/5-Stopping.-Then-turning-left.mp3",
+      "destination": "vex_aim/sounds/sound5.mp3",
+      "source_sha256": "f7735806984be9f5d69501fee94ad0bfb0f0c7daef86c43051770280bb18e8f0",
+      "destination_sha256": "f7735806984be9f5d69501fee94ad0bfb0f0c7daef86c43051770280bb18e8f0",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/sounds/6-Stopping.-Then-turning-right.mp3",
+      "destination": "vex_aim/sounds/sound6.mp3",
+      "source_sha256": "1ac24334b8c154e967461d85f6123eabd3f5a30237822c35ac2feb61a6276773",
+      "destination_sha256": "1ac24334b8c154e967461d85f6123eabd3f5a30237822c35ac2feb61a6276773",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/sounds/7-Stopping.-Then-putting-down-the-blue-barrel.mp3",
+      "destination": "vex_aim/sounds/sound7.mp3",
+      "source_sha256": "09fa37aa9b4bd439b8389c2c8c8ee0f4a555ee080b3741e3a711432fe796e24c",
+      "destination_sha256": "09fa37aa9b4bd439b8389c2c8c8ee0f4a555ee080b3741e3a711432fe796e24c",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/sounds/8-Blue-barrel-placed.-Well-done!.mp3",
+      "destination": "vex_aim/sounds/sound8.mp3",
+      "source_sha256": "7ae3e5994adc04807c9589c1f03c008c26062e2ee9622c73cd13b11255ad9c2e",
+      "destination_sha256": "7ae3e5994adc04807c9589c1f03c008c26062e2ee9622c73cd13b11255ad9c2e",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "VEXcode AIM/sounds/voice_manifest.json",
+      "destination": "vex_aim/sounds/voice_manifest.json",
+      "source_sha256": "8bcfbd0636eed35e428ffc1211d27253868f18fe0dbf261721eeb119b28681da",
+      "destination_sha256": "97c1d1c963d6b2d9b0a3a99638e0776646faf6637c1b5d409f6ab639f0489f96",
+      "adjustment": "Updated local source_file names to sound1.mp3 through sound8.mp3; retained original filenames and audio hashes"
+    },
+    {
+      "source": "VEXcode AIM/images/使用说明.txt",
+      "destination": "vex_aim/images/README.txt",
+      "source_sha256": "157da2a93e6754229309c72228f1d0e4c4c6603601c9e48f51c9c94a01c2af65",
+      "destination_sha256": "615aa8665992601de902f962d2c04bde84662112a6e364a4875779cf6a4d0c03",
+      "adjustment": "Renamed guide to ASCII and updated local project/guide paths"
+    },
+    {
+      "source": "VEXcode AIM/sounds/使用说明.txt",
+      "destination": "vex_aim/sounds/README.txt",
+      "source_sha256": "48d968ea805ecff8350df87836a27c4a8270818641899a6575617cdeb7647882",
+      "destination_sha256": "a16ab36d0e40f1a022a92daf46f034c4af7e5a0b84a79369317f2f9ee23d3c1d",
+      "adjustment": "Renamed guide to ASCII and updated local voice names to sound1.mp3 through sound8.mp3"
+    },
+    {
+      "source": "04 固件/receiving_zone_ir/receiving_zone_ir.ino",
+      "destination": "firmware/receiving_zone_ir/receiving_zone_ir.ino",
+      "source_sha256": "566b2c964d4e06222d7b20d2f11ffa0bda91f39dfdb3ab42fb7877c87df481c2",
+      "destination_sha256": "566b2c964d4e06222d7b20d2f11ffa0bda91f39dfdb3ab42fb7877c87df481c2",
+      "adjustment": "Exact copy"
+    },
+    {
+      "source": "04 固件/receiving_zone_ir/使用说明.txt",
+      "destination": "firmware/receiving_zone_ir/README.txt",
+      "source_sha256": "af45f60d71d140de4b6224d2ad589b48684307f2f6175e006bfef7e493980b87",
+      "destination_sha256": "dd93fcae36fc3391de397ad8ad37aa3ab405a06094a7483a58e26aa585ca9c8d",
+      "adjustment": "Renamed guide to ASCII; removed the obsolete test-folder command from the standalone runtime copy"
+    }
+  ]
+}

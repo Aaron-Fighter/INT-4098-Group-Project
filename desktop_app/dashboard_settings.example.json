@@ -1,0 +1,6 @@
+{
+  "reward_port": "COM6",
+  "reward_goal": 1,
+  "show_camera": true,
+  "reduce_animation": false
+}

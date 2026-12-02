@@ -1,0 +1,85 @@
+{
+  "measurement": "MPEG Layer III frame durations, rounded up to milliseconds; includes encoder padding",
+  "voices": [
+    {
+      "slot": 1,
+      "robot_file": "sound1.mp3",
+      "source_file": "sound1.mp3",
+      "duration_seconds": 1.542,
+      "mpeg_frames": 59,
+      "size_bytes": 24727,
+      "sha256": "653ceac80a04ca52c1562a1bd6fa1ebbccb6e79a7f808f822b48fd32fb556952",
+      "original_source_file": "1-Please-show-me-the-blue-barrel.mp3"
+    },
+    {
+      "slot": 2,
+      "robot_file": "sound2.mp3",
+      "source_file": "sound2.mp3",
+      "duration_seconds": 1.228,
+      "mpeg_frames": 47,
+      "size_bytes": 19712,
+      "sha256": "fdbf4bd424e7775538022874d7713d148c7151d4b0a5e78ec42bf333e7cfc397",
+      "original_source_file": "2-Blue-barrel-found!.mp3"
+    },
+    {
+      "slot": 3,
+      "robot_file": "sound3.mp3",
+      "source_file": "sound3.mp3",
+      "duration_seconds": 2.848,
+      "mpeg_frames": 109,
+      "size_bytes": 45625,
+      "sha256": "9c1eacf08cc87873bf26bad4005990ee9b8a7e4a75d8606aa83688611d2cd47c",
+      "original_source_file": "3-Place-your-tags,-then-tap-my-screen-to-start.mp3"
+    },
+    {
+      "slot": 4,
+      "robot_file": "sound4.mp3",
+      "source_file": "sound4.mp3",
+      "duration_seconds": 3.031,
+      "mpeg_frames": 116,
+      "size_bytes": 48551,
+      "sha256": "a5fe3f2b07582d37bd095b7d3bb4cf997b944dadae0355e11d6e8a981c494172",
+      "original_source_file": "4-Starting-now.-Watch-me-collect-the-blue-barrel.mp3"
+    },
+    {
+      "slot": 5,
+      "robot_file": "sound5.mp3",
+      "source_file": "sound5.mp3",
+      "duration_seconds": 2.195,
+      "mpeg_frames": 84,
+      "size_bytes": 35176,
+      "sha256": "f7735806984be9f5d69501fee94ad0bfb0f0c7daef86c43051770280bb18e8f0",
+      "original_source_file": "5-Stopping.-Then-turning-left.mp3"
+    },
+    {
+      "slot": 6,
+      "robot_file": "sound6.mp3",
+      "source_file": "sound6.mp3",
+      "duration_seconds": 2.116,
+      "mpeg_frames": 81,
+      "size_bytes": 33922,
+      "sha256": "1ac24334b8c154e967461d85f6123eabd3f5a30237822c35ac2feb61a6276773",
+      "original_source_file": "6-Stopping.-Then-turning-right.mp3"
+    },
+    {
+      "slot": 7,
+      "robot_file": "sound7.mp3",
+      "source_file": "sound7.mp3",
+      "duration_seconds": 2.978,
+      "mpeg_frames": 114,
+      "size_bytes": 47715,
+      "sha256": "09fa37aa9b4bd439b8389c2c8c8ee0f4a555ee080b3741e3a711432fe796e24c",
+      "original_source_file": "7-Stopping.-Then-putting-down-the-blue-barrel.mp3"
+    },
+    {
+      "slot": 8,
+      "robot_file": "sound8.mp3",
+      "source_file": "sound8.mp3",
+      "duration_seconds": 2.143,
+      "mpeg_frames": 82,
+      "size_bytes": 34340,
+      "sha256": "7ae3e5994adc04807c9589c1f03c008c26062e2ee9622c73cd13b11255ad9c2e",
+      "original_source_file": "8-Blue-barrel-placed.-Well-done!.mp3"
+    }
+  ]
+}
