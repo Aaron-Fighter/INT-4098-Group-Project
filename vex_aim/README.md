@@ -2,7 +2,7 @@
 
 [INT4098.aimpython](INT4098.aimpython) is the onboard transport program for StepMate AIM. Open and download it with **VEXcode AIM**. It is a native project containing Python text and robot configuration; it is not the desktop Python entry point.
 
-The desktop application receives robot status and optional camera frames over Wi-Fi. It separately combines that evidence with the NodeMCU's infrared readings to score deliveries and control rewards.
+The desktop application receives AIM status and vision over Wi-Fi, with an optional camera preview. It combines AIM's visual evidence of barrel release with the NodeMCU's infrared readings to score deliveries and trigger rewards.
 
 Current program identifier:
 
@@ -78,7 +78,7 @@ At Tag 0 the program:
 4. Checks `grip.sees_blue()` and requires the held-barrel indication to remain absent for about **0.3 seconds**, within a 3-second release-check window.
 5. Reports `PLACED`, finishes SOUND8, and then runs the happy behavior.
 
-This confirms robot-side release, not the final landing position. The desktop performs its own scoring checks. Its previous requirement for a post-unload box to remain stable for three seconds is not used; that change did not remove the onboard release check above.
+The onboard release check determines when AIM reports `PLACED`. The desktop checks AIM vision for separation from the kicker and uses the receiving sensor to confirm occupancy.
 
 If final speech or completion feedback fails after physical release, the code can retain the `PLACED` phase while showing a stop/error message. A local feedback failure does not itself reverse an already confirmed physical delivery.
 
@@ -132,7 +132,7 @@ The dashboard reads a reserved screen cursor location from the read-only status 
 
 `set_delivery_phase()` updates the phase, and `restore_delivery_cursor()` restores this marker after screen operations. Keep these calls when changing text, images, or expressions; an apparently harmless display edit can otherwise disrupt desktop delivery confirmation.
 
-A PLACED report is evidence for the desktop, not a command to award a point. The desktop also checks receiving-area occupancy, fresh visual evidence, release/retreat, and stationary status. It sends any reward request to the NodeMCU separately.
+AIM's phase reports show delivery progress in the dashboard. The dashboard awards one point when the receiving sensor reports occupancy after a clear state and fresh AIM vision shows the blue barrel separated from the kicker. When the score reaches the goal, the dashboard sends a reward request to the NodeMCU.
 
 ## Compatibility and maintenance
 

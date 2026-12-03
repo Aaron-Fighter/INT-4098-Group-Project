@@ -136,7 +136,7 @@ There is no gate-position feedback sensor. These messages describe the software 
 
 ## Integration and fault isolation
 
-A delivery round must begin with a confirmed clear area. The desktop then combines a later occupied state with fresh AIM delivery evidence before adding a point. LOW alone does not score or dispense a reward.
+The desktop awards one point when the NodeMCU reports `ZONE OCCUPIED` after `ZONE CLEAR` and AIM vision confirms blue barrel release. The next point requires a new clear state. The desktop requests a reward when the score reaches the goal.
 
 - **Persistent UNKNOWN:** check stable raw input, wiring, supply compatibility, and module sensitivity.
 - **Always occupied:** remove objects, inspect reflections and alignment, and adjust the module's threshold.
@@ -144,6 +144,6 @@ A delivery round must begin with a confirmed clear area. The desktop then combin
 - **Port busy:** close Serial Monitor or another process holding the same port.
 - **Restarts during gate movement:** inspect the external servo supply, ground connections, and USB power stability.
 - **Receipts without gate movement:** check servo power, D4 signal wiring, linkage, and the configured endpoints.
-- **No reward despite occupancy:** inspect the desktop's score, goal, and delivery-stage message; occupancy is only one scoring condition.
+- **No reward despite occupancy:** check the prior clear state, the dashboard's vision status, and the score and goal.
 
 For the complete run sequence, see [StepMate AIM](../../README.md). For the robot-side logic, see the [VEX AIM program guide](../../vex_aim/README.md).

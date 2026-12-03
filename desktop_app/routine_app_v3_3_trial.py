@@ -1,4 +1,4 @@
-"""Monitor AIM and confirm deliveries using the receiving sensor and AI Vision."""
+"""Confirm deliveries using the receiving sensor and AIM vision."""
 import io
 import json
 import math
@@ -36,15 +36,6 @@ COLOR_HOLD_STILL_SECONDS = 0.3
 COLOR_HOLD_GAP_SECONDS = 0.45
 RELEASE_EVIDENCE_SECONDS = 20
 RETREAT_DISTANCE_MM = 20
-# Project_03 docks at an aligned Tag 0 and commands a 50 mm retreat.
-DROPOFF_TAG_MIN_WIDTH = 60
-DROPOFF_TAG_ALIGNMENT_DEG = 8
-DROPOFF_RETREAT_MIN_MM = 27
-# Color evidence alone also needs a retreat beyond the former 30 mm pickup check.
-COLOR_DROPOFF_RETREAT_MIN_MM = 35
-DROPOFF_RETREAT_MAX_MM = 80
-DROPOFF_RETREAT_SIDE_TOLERANCE_MM = 22
-DROPOFF_RETREAT_HEADING_TOLERANCE_DEG = 20
 REWARD_ACK_SECONDS = 7
 SERIAL_LINE_LIMIT = 96
 
@@ -54,10 +45,10 @@ TURN_ACTIVE = 1 << 4
 WHEELS_MOVING = 1 << 5
 PROGRAM_ACTIVE = 1 << 10
 COLOR_OBJECT = 1 << 0
-# Colordesc slot 1 is BLUEBARREL in INT4098.aimpython.
-BLUE_BARREL_COLOR_ID = 1
 MODEL_OBJECT = 1 << 2
 TAG_OBJECT = 1 << 3
+# Colordesc slot 1 is BLUEBARREL in INT4098.aimpython.
+BLUE_BARREL_COLOR_ID = 1
 
 # Project_03 reserves an unused screen row for phase reports in ws_status.
 AIM_DELIVERY_STATUS_ROW = '8'
@@ -114,7 +105,7 @@ class BlueBarrelBox(VisionBox):
 
     @property
     def held(self):
-        # Match the holding region from the bundled SDK's has_blue_barrel().
+        # Match the holding region in the bundled SDK's has_blue_barrel().
         return 120 < self.x + self.width / 2 < 200 and self.y > BARREL_HELD_MIN_Y
 
 
@@ -126,26 +117,13 @@ class AIMStatus:
     battery: int | None
     tags: tuple
     position: tuple[float, float] | None
-    blue_barrels: tuple[BlueBarrelBox, ...] | None = None
     delivery_phase: AIMDeliveryPhase | None = None
-    heading: float | None = None
-    aligned_at_dropoff: bool = False
+    blue_barrels: tuple[BlueBarrelBox, ...] | None = None
     blue_patches: tuple[VisionBox, ...] = ()
 
 
-def aligned_dropoff_tag(item):
-    if item.get('type') != TAG_OBJECT or type(item.get('id')) is not int or item['id'] != 0:
-        return False
-    x, y, width, height = (item.get(key) for key in ('originx', 'originy', 'width', 'height'))
-    if any(type(value) is not int for value in (x, y, width, height)):
-        return False
-    if not (0 <= x < 320 and 0 <= y < 240 and DROPOFF_TAG_MIN_WIDTH <= width <= 320 and 0 < height <= 240):
-        return False
-    return abs(vision_bearing(x + width // 2, y + height // 2)) <= DROPOFF_TAG_ALIGNMENT_DEG
-
-
 def vision_bearing(cx, cy):
-    # Match the camera bearing calculation used by the bundled VEX WebSocket library.
+    # Match the camera bearing calculation in the bundled VEX WebSocket library.
     return (-34.656 + cx * 0.22539 + cy * 0.011526 - cx * cx * 0.000042011
             + cx * cy * 0.000010433 - cy * cy * 0.00007073)
 
@@ -161,21 +139,21 @@ def vision_box_values(item):
 
 
 def parse_aim_vision(vision):
-    if not isinstance(vision, dict) or not isinstance(vision.get('objects'), dict):
-        return (), None, False, ()
-    objects = vision['objects']
+    objects = vision.get('objects') if isinstance(vision, dict) else None
+    if not isinstance(objects, dict):
+        return (), None, ()
     items, count = objects.get('items'), objects.get('count')
     if not isinstance(items, list) or type(count) is not int or count < 0:
-        return (), None, False, ()
+        return (), None, ()
     seen = [item for item in items[:count] if isinstance(item, dict)]
-    aligned_at_dropoff = any(aligned_dropoff_tag(item) for item in seen)
     tags = tuple(sorted({item['id'] for item in seen if item.get('type') == TAG_OBJECT
                          and type(item.get('id')) is int and 0 <= item['id'] <= 4}))
     classnames = vision.get('classnames')
     names = classnames.get('items') if isinstance(classnames, dict) else None
     if not isinstance(names, list) or len(seen) != count:
-        return tags, None, aligned_at_dropoff, ()
-    # Object ids index the class-name table in the VEX WebSocket SDK.
+        return tags, None, ()
+
+    # Model object IDs index the class-name table in the AIM status report.
     blue_ids = set()
     other_ids = set()
     for index, label in enumerate(names):
@@ -186,7 +164,7 @@ def parse_aim_vision(vision):
             elif name in ('OrangeBarrel', 'SportsBall'):
                 other_ids.add(index)
     if not blue_ids:
-        return tags, None, aligned_at_dropoff, ()
+        return tags, None, ()
 
     barrels = []
     blue_patches = []
@@ -204,7 +182,7 @@ def parse_aim_vision(vision):
         elif kind == MODEL_OBJECT and object_id in blue_ids:
             values, score = vision_box_values(item), item.get('score')
             if values is None or type(score) is not int or not 0 <= score <= 100:
-                return tags, None, aligned_at_dropoff, ()
+                return tags, None, ()
             barrels.append(BlueBarrelBox(*values, score))
         elif kind == MODEL_OBJECT and object_id in other_ids:
             values, score = vision_box_values(item), item.get('score')
@@ -212,7 +190,15 @@ def parse_aim_vision(vision):
                 other_cargo.append(VisionBox(*values))
     usable_patches = tuple(box for box in blue_patches
                            if not any(cargo.contains_center(box) for cargo in other_cargo))
-    return tags, tuple(barrels), aligned_at_dropoff, usable_patches
+    return tags, tuple(barrels), usable_patches
+
+
+def parse_aim_delivery_phase(packet):
+    robot = packet.get('robot') if isinstance(packet, dict) else None
+    screen = robot.get('screen') if isinstance(robot, dict) else None
+    if isinstance(screen, dict) and str(screen.get('row')) == AIM_DELIVERY_STATUS_ROW:
+        return AIM_DELIVERY_PHASES.get(str(screen.get('column')))
+    return None
 
 
 def parse_aim_status(packet):
@@ -229,7 +215,7 @@ def parse_aim_status(packet):
             raise ValueError('Flags out of range')
     except (KeyError, TypeError, ValueError, OverflowError) as error:
         raise ValueError('AIM status did not include usable motion flags.') from error
-    tags, blue_barrels, aligned_at_dropoff, blue_patches = parse_aim_vision(packet.get('aivision'))
+    tags, blue_barrels, blue_patches = parse_aim_vision(packet.get('aivision'))
     battery = robot.get('battery')
     if not isinstance(battery, int) or not 0 <= battery <= 100:
         battery = None
@@ -238,66 +224,13 @@ def parse_aim_status(packet):
         position = (x, y) if math.isfinite(x) and math.isfinite(y) else None
     except (KeyError, TypeError, ValueError, OverflowError):
         position = None
-    try:
-        heading = float(robot.get('heading'))
-        heading = heading % 360 if math.isfinite(heading) else None
-    except (TypeError, ValueError, OverflowError):
-        heading = None
-    screen = robot.get('screen')
-    delivery_phase = None
-    if isinstance(screen, dict) and str(screen.get('row')) == AIM_DELIVERY_STATUS_ROW:
-        delivery_phase = AIM_DELIVERY_PHASES.get(str(screen.get('column')))
     return AIMStatus(bool(flags & PROGRAM_ACTIVE), bool(flags & (MOVE_ACTIVE | WHEELS_MOVING)),
-                     bool(flags & TURN_ACTIVE), battery, tags, position, blue_barrels, delivery_phase,
-                     heading, aligned_at_dropoff, blue_patches)
-
-
-class DropoffRetreat:
-    """Recognize the backwards move from a stationary, loaded AIM at Tag 0."""
-
-    def __init__(self):
-        self.reset()
-
-    def reset(self):
-        self.origin = None
-        self.saw_reverse = False
-        self.confirmed = False
-        self.retreat_mm = 0.0
-
-    def observe(self, state, sampled_at, loaded):
-        if state.position is None or state.heading is None:
-            return False
-        busy = state.moving or state.turning
-        if not self.saw_reverse and state.aligned_at_dropoff and loaded and not busy:
-            self.origin = sampled_at, state.position, state.heading
-            return False
-        if self.origin is None:
-            return False
-        docked_at, (x, y), heading = self.origin
-        angle = math.radians(heading)
-        dx, dy = state.position[0] - x, state.position[1] - y
-        # In the VEX frame, positive Y is forward when the heading is zero.
-        backward = -dx * math.sin(angle) - dy * math.cos(angle)
-        sideways = dx * math.cos(angle) - dy * math.sin(angle)
-        heading_change = abs((state.heading - heading + 180) % 360 - 180)
-        if (sampled_at - docked_at > RELEASE_EVIDENCE_SECONDS
-                or backward < -DROPOFF_RETREAT_MIN_MM / 2
-                or backward > DROPOFF_RETREAT_MAX_MM
-                or abs(sideways) > DROPOFF_RETREAT_SIDE_TOLERANCE_MM
-                or heading_change > DROPOFF_RETREAT_HEADING_TOLERANCE_DEG):
-            self.reset()
-            return False
-        if state.moving and backward >= 8:
-            self.saw_reverse = True
-        completed_retreat = self.saw_reverse and not busy and backward >= DROPOFF_RETREAT_MIN_MM
-        if completed_retreat:
-            self.confirmed = True
-            self.retreat_mm = backward
-        return completed_retreat
+                     bool(flags & TURN_ACTIVE), battery, tags, position,
+                     parse_aim_delivery_phase(packet), blue_barrels, blue_patches)
 
 
 def cropped_blue_at_kicker(box):
-    # Match the cropped blue top used by the on-board pickup confirmation.
+    # Match the cropped blue top used by the onboard pickup confirmation.
     return (128 <= box.width <= 288 and box.height >= 24 and box.bottom >= 232
             and abs(vision_bearing(box.center_x, box.center_y)) <= 8)
 
@@ -309,8 +242,8 @@ def released_blue_patch(box, held):
             and abs(box.center_x - held.center_x) <= 36)
 
 
-class DeliveryConfirmation:
-    """Require a released blue barrel, receiving-area occupancy and unloading evidence."""
+class BarrelReleaseConfirmation:
+    """Track a held blue barrel and verify its separation in fresh AIM vision."""
 
     def __init__(self):
         self.reset()
@@ -322,16 +255,10 @@ class DeliveryConfirmation:
         self.held_position = None
         self.color_hold = None
         self.moved_after_hold = False
-        self.unloading_at = None
-        self.dropoff_retreat = DropoffRetreat()
-        self.wait_reason = 'Waiting for a fresh AIM vision report.'
-
-    def clear_placement(self):
-        self.unloading_at = None
-        if self.dropoff_retreat.confirmed:
-            self.dropoff_retreat.reset()
+        self.wait('Waiting for fresh AIM vision data over Wi-Fi.')
 
     def wait(self, reason):
+        self.released = False
         self.wait_reason = reason
         return False
 
@@ -352,42 +279,29 @@ class DeliveryConfirmation:
             return box
         return None
 
-    def observe(self, sample, occupied):
+    def observe(self, sample):
         if sample is None:
             return self.wait('Waiting for fresh AIM vision data over Wi-Fi.')
         sampled_at, state = sample
         if self.last_sample_at is not None and sampled_at <= self.last_sample_at:
-            return False
+            # A sensor update can use the last fresh result between AIM reports.
+            return self.released
         self.last_sample_at = sampled_at
-
-        phase = state.delivery_phase
-        if phase is AIMDeliveryPhase.STOPPED:
-            self.reset()
-            self.last_sample_at = sampled_at
-            self.wait_reason = 'AIM stopped before confirming the delivery.'
-            return False
-        if phase is AIMDeliveryPhase.RUNNING:
-            self.unloading_at = None
-        elif phase is AIMDeliveryPhase.UNLOADING:
-            self.unloading_at = sampled_at
 
         if state.moving and self.held_at is not None:
             self.moved_after_hold = True
         barrels = state.blue_barrels
+        if barrels is None:
+            return self.wait('AIM has not reported usable blue-barrel vision data.')
+
         busy = state.moving or state.turning
-        hold_age = sampled_at - self.held_at if self.held_at is not None else math.inf
-        recent_hold = hold_age <= RELEASE_EVIDENCE_SECONDS
-        model_held = next((barrel for barrel in barrels or () if barrel.held), None)
+        recent_hold = self.held_at is not None and sampled_at - self.held_at <= RELEASE_EVIDENCE_SECONDS
+        model_held = next((barrel for barrel in barrels if barrel.held), None)
         crops = [box for box in state.blue_patches if cropped_blue_at_kicker(box)]
         color_held = self.observe_color_hold(crops, sampled_at)
         held = model_held or color_held
-        backed_away = self.dropoff_retreat.observe(
-            state, sampled_at, held is not None or hold_age <= DELIVERY_VISION_GAP_SECONDS,
-        )
-        if barrels is None:
-            return self.wait('AIM has not reported usable blue-barrel vision data.')
         if held is not None:
-            # Keep the stationary holding reference across the brief heading corrections in a retreat.
+            # Keep the stationary holding reference through brief heading corrections.
             if not busy or not recent_hold:
                 self.held_box = held
                 self.held_position = state.position
@@ -395,13 +309,11 @@ class DeliveryConfirmation:
             self.held_at = sampled_at
             return self.wait('AIM still sees the blue barrel at its kicker.')
         if crops:
-            return self.wait('Checking the blue barrel at AIM\'s kicker.')
+            return self.wait('Checking the blue barrel at AIM’s kicker.')
         if busy:
             return self.wait('Waiting for AIM to stop moving and turning.')
-        if not occupied:
-            return False
         if not barrels and not state.blue_patches:
-            return self.wait('AI Vision does not currently detect a blue barrel.')
+            return self.wait('AIM vision does not currently detect a blue barrel.')
         if len(barrels) > 1:
             return self.wait('Waiting for one clearly detected blue barrel.')
         if not recent_hold:
@@ -411,7 +323,6 @@ class DeliveryConfirmation:
         placed_patches = [box for box in state.blue_patches
                           if released_blue_patch(box, self.held_box)
                           and (model_barrel is None or model_barrel.contains_center(box))]
-        # Keep following the same color box when the model label comes and goes.
         barrel = placed_patches[0] if len(placed_patches) == 1 else model_barrel
         if barrel is None:
             return self.wait('Waiting for one clearly detected blue barrel.')
@@ -421,26 +332,8 @@ class DeliveryConfirmation:
             return self.wait('Waiting for movement away from the unloading position.')
         if barrel.close_to(self.held_box):
             return self.wait('Waiting for a clearly separated blue barrel in the camera.')
-        reported_placement = (
-            phase is AIMDeliveryPhase.PLACED
-            and self.unloading_at is not None
-            and sampled_at - self.unloading_at <= RELEASE_EVIDENCE_SECONDS
-        )
-        model_proof = isinstance(self.held_box, BlueBarrelBox) and model_barrel is not None
-        verified_retreat = backed_away and (
-            model_proof or self.dropoff_retreat.retreat_mm >= COLOR_DROPOFF_RETREAT_MIN_MM
-        )
-        if not (reported_placement or verified_retreat):
-            if phase in (AIMDeliveryPhase.UNLOADING, AIMDeliveryPhase.PLACED):
-                self.wait_reason = 'Waiting for AIM to confirm unloading for this delivery.'
-            elif state.position is None or state.heading is None:
-                self.wait_reason = 'Waiting for usable AIM position and heading data.'
-            elif self.dropoff_retreat.origin is None:
-                self.wait_reason = 'Waiting for AIM to stop at Tag 0 while holding the blue barrel.'
-            else:
-                self.wait_reason = 'Waiting for AIM to complete its backwards move away from Tag 0.'
-            return False
-        self.wait_reason = 'Blue barrel release and receiving-area occupancy verified.'
+        self.released = True
+        self.wait_reason = 'AIM vision confirmed the blue barrel is clear of its kicker.'
         return True
 
 
@@ -498,7 +391,13 @@ class AIMMonitor:
                 try:
                     while not self.done.is_set():
                         connection.send_binary(b'\x01')
-                        self.status.publish(parse_aim_status(json.loads(connection.recv())))
+                        packet = json.loads(connection.recv())
+                        try:
+                            status = parse_aim_status(packet)
+                        except ValueError:
+                            pass
+                        else:
+                            self.status.publish(status)
                         self.done.wait(0.2)
                 finally:
                     connection.close(timeout=0)
@@ -1128,10 +1027,8 @@ class App:
         self.board = None
         self.board_state = BoardState.OFFLINE
         self.zone = ZoneState.UNKNOWN
-        self.last_valid_zone = ZoneState.UNKNOWN
         self.delivery_armed = False
-        self.delivery_confirmation = DeliveryConfirmation()
-        self.last_delivery_note = None
+        self.barrel_release = BarrelReleaseConfirmation()
         self.outcome = None
         self.reward_state = RewardState.READY
         self.camera_active = False
@@ -1471,17 +1368,11 @@ class App:
         self.score.set(f'{self.points} / {self.target} points')
         self.progress.configure(maximum=self.target, value=self.points)
 
-    @property
-    def pending_delivery(self):
-        return self.delivery_armed and self.zone is ZoneState.OCCUPIED and self.points < self.target
-
     def reset_receiving_area(self):
         self.distance_status.set(DISTANCE_WAITING)
-        self.last_valid_zone = ZoneState.UNKNOWN
         self.delivery_armed = False
         self.outcome = None
-        self.delivery_confirmation.reset()
-        self.last_delivery_note = None
+        self.barrel_release.reset()
         self.set_zone(ZoneState.UNKNOWN)
 
     @property
@@ -1499,45 +1390,35 @@ class App:
     def set_zone(self, zone):
         if zone is self.zone:
             return
-        last_valid_zone = self.last_valid_zone
-        if zone is not ZoneState.UNKNOWN:
-            self.last_valid_zone = zone
         self.zone = zone
-        self.last_delivery_note = None
         if zone is ZoneState.CLEAR:
-            if not self.delivery_armed:
-                self.delivery_confirmation.reset()
-            elif last_valid_zone is ZoneState.OCCUPIED:
-                self.delivery_confirmation.clear_placement()
             self.delivery_armed = True
             self.outcome = None
+            self.barrel_release.reset()
             self.log('Receiving area is clear.')
         elif zone is ZoneState.UNKNOWN and self.delivery_armed:
             self.log('Receiving area reading temporarily unavailable. Keeping the current delivery.')
         elif zone is ZoneState.UNKNOWN:
             self.log('Receiving area reading unavailable.')
-        elif self.pending_delivery:
-            self.log('Receiving area occupied. Checking for a completed delivery.')
+        elif self.delivery_armed and self.points < self.target:
+            self.log('Receiving area occupied. Checking AIM vision for barrel release.')
         else:
             self.log('Receiving area occupied. Clear it before the next delivery.')
 
     def verify_delivery(self, vision_sample):
-        if self.points == self.target or not self.delivery_armed:
+        if not self.delivery_armed or self.points >= self.target:
             return
-        if not self.delivery_confirmation.observe(vision_sample, self.pending_delivery):
-            note = self.delivery_confirmation.wait_reason
-            if self.pending_delivery and note != self.last_delivery_note:
-                self.log(f'Delivery check · {note}')
-                self.last_delivery_note = note
-            return
+        released = self.barrel_release.observe(vision_sample)
+        if released and self.zone is ZoneState.OCCUPIED:
+            self.score_delivery()
+
+    def score_delivery(self):
         self.delivery_armed = False
         self.points += 1
         self.outcome = True
         self.goal.set(str(self.target))
         self.update_score()
-        if self.delivery_confirmation.dropoff_retreat.confirmed:
-            self.log('AIM reached Tag 0 and backed away after unloading.')
-        self.log('Blue barrel released in the receiving area. One point earned.')
+        self.log('Receiving area occupied and AIM vision confirmed barrel release. One point earned.')
         goal_reached = self.points == self.target
         if goal_reached:
             self.open_reward()
@@ -1563,12 +1444,12 @@ class App:
         self.points = 0
         self.outcome = None
         self.delivery_armed = self.zone is ZoneState.CLEAR
-        self.delivery_confirmation.reset()
-        self.last_delivery_note = None
+        self.barrel_release.reset()
         self.reward_state = RewardState.READY
         self.update_score()
         self.celebration.clear_celebration()
-        self.show_delivery_stage(self.fresh_aim_sample(DELIVERY_VISION_GAP_SECONDS))
+        telemetry = self.fresh_aim_sample(TELEMETRY_STALE_SECONDS)
+        self.show_delivery_stage(telemetry[1] if telemetry is not None else None)
         self.reward_status.set('The reward box opens when the goal is reached.')
         self.update_controls()
         self.log('New session. Points reset.')
@@ -1580,39 +1461,32 @@ class App:
                 return self.telemetry_sample
         return None
 
-    def show_delivery_stage(self, vision_sample):
-        state = vision_sample[1] if vision_sample is not None else None
+    def show_delivery_stage(self, state):
         if self.points == self.target:
             title = 'Reward goal reached'
             instruction = 'Remove the blue barrel and return AIM by hand before the next session.'
-        elif state is not None and state.delivery_phase is AIMDeliveryPhase.STOPPED:
-            title = 'AIM stopped'
-            instruction = 'Check the message on AIM before retrying.'
         elif self.zone is ZoneState.UNKNOWN:
             title = 'Waiting for the receiving sensor'
             if self.delivery_armed:
-                instruction = 'Delivery checking will resume when the sensor has a valid reading.'
+                instruction = 'Scoring will resume when the sensor has a valid reading.'
             elif self.can_calibrate_sensor and not self.board.distance_change.has_reference:
                 instruction = 'Clear the receiving area and keep it still while the reference is measured.'
             elif self.board_state is BoardState.ONLINE:
                 instruction = 'Clear the receiving area and check the sensor alignment.'
             else:
                 instruction = 'Connect the NodeMCU and check the USB status.'
-        elif self.zone is ZoneState.OCCUPIED and not self.pending_delivery:
+        elif self.zone is ZoneState.OCCUPIED and self.delivery_armed:
+            title = 'Checking blue barrel release'
+            instruction = self.barrel_release.wait_reason
+        elif self.zone is ZoneState.OCCUPIED:
             title = 'Delivery scored' if self.outcome else 'Clear the receiving area'
             instruction = 'Remove the blue barrel and return AIM by hand for the next delivery.'
-        elif state is None or state.blue_barrels is None:
-            title = 'Waiting for AIM vision'
-            instruction = 'Connect to AIM over Wi-Fi and run its project to verify the delivery.'
-        elif self.pending_delivery:
-            if state.delivery_phase is AIMDeliveryPhase.UNLOADING:
-                title = 'Waiting for unloading'
-            else:
-                title = 'Receiving area occupied'
-            instruction = self.delivery_confirmation.wait_reason
-        elif state.turning or state.moving or state.program_active:
+        elif state is not None and state.delivery_phase is AIMDeliveryPhase.STOPPED:
+            title = 'AIM stopped'
+            instruction = 'Check the message on AIM before retrying.'
+        elif state is not None and (state.turning or state.moving or state.program_active):
             title = 'AIM is turning' if state.turning else 'AIM is moving' if state.moving else 'AIM project is active'
-            instruction = 'The point is counted after the delivery is verified.'
+            instruction = 'Scoring requires receiving-area occupancy and visible barrel release.'
         else:
             title = 'Ready for delivery'
             instruction = f'Run {Path(AIM_PROJECT).stem} on AIM and follow its screen and voice prompts.'
@@ -1663,9 +1537,8 @@ class App:
             if message:
                 self.log(message)
             self.last_delivery_phase = phase
-        vision_sample = self.fresh_aim_sample(DELIVERY_VISION_GAP_SECONDS)
-        self.verify_delivery(vision_sample)
-        self.show_delivery_stage(vision_sample)
+        self.verify_delivery(self.fresh_aim_sample(DELIVERY_VISION_GAP_SECONDS))
+        self.show_delivery_stage(state)
         self.animation.update_view(state, self.outcome)
 
     def poll_board(self):

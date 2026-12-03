@@ -28,5 +28,5 @@ python -c "import tkinter, serial, websocket, PIL, vex; print('Dependencies avai
 
 ## Scoring and the reward gate
 
-- **AIM celebrates, but the score stays the same.** Check the dashboard’s delivery stage. The dashboard requires a clear-to-occupied sensor transition and fresh robot evidence of unloading before awarding a point. Clear the receiving area and wait for **Area clear** before restarting the AIM program for the next delivery.
+- **The receiving area is occupied, but the score stays the same.** Check that the dashboard showed **Area clear** before **Object detected**. Read the message under **Checking blue barrel release** for the current vision condition. Clear the receiving area and wait for **Area clear** before starting the next delivery.
 - **The score reaches the goal, but the gate does not move.** Check that the correct goal is saved and the NodeMCU is connected. Check the [servo supply, ground and linkage](../../firmware/receiving_zone_ir/README.md#servo-and-reward-gate). The firmware reports `Reward started`, `Reward opened` and `Reward closed` for an accepted cycle.
