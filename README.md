@@ -36,8 +36,10 @@ The AIM transport program runs on the robot. Starting or closing the desktop das
 
 ## Repository layout
 
+The project root is the folder containing this `README.md`. Repository paths such as `vex_aim/INT4098.aimpython` start there, so you can save or extract the project wherever you like.
+
 ```text
-INT 4098 Group Project/
+.
   README.md
   start_dashboard.bat
   COPY_MANIFEST.json
@@ -89,10 +91,10 @@ The supplied Conda snapshot targets Windows and Python 3.14.3. The firmware was 
 
 ## 1. Set up the Conda environment
 
-Open **Miniconda Prompt**, or use a **Command Prompt (CMD)** terminal in VS Code. The commands below use this checkout location; change it if you saved the project elsewhere.
+Open **Miniconda Prompt** from the Windows Start menu, or use a **Command Prompt (CMD)** terminal with Conda available. In File Explorer, find the folder containing this `README.md`, then open its `desktop_app` subfolder. You should see `environment.yml` there. Copy the folder path from the address bar and use it in place of `<DESKTOP_APP_FOLDER>` below. Keep the quotes so the command works with spaces in the path.
 
 ```bat
-cd /d "D:\Learning Resource\INT 4098 Group Project\desktop_app"
+cd /d "<DESKTOP_APP_FOLDER>"
 conda env create -f environment.yml
 conda activate aim-trial
 python -m pip install -r requirements.txt
@@ -102,11 +104,10 @@ Run `conda env create` only when `aim-trial` does not already exist. If you alre
 
 The requirements file includes `-e .`, which installs this directory's VEX library in editable mode. Run it from `desktop_app`, where `setup.py` is located. After moving the checkout, run `python -m pip install -e .` there again to update the editable installation path.
 
-If CMD does not recognize `conda`, initialize that terminal using your actual Miniconda location. For the reference computer:
+If CMD does not recognize `conda`, use **Miniconda Prompt**. To stay in CMD, locate your Miniconda installation folder in File Explorer and check that it contains `Scripts\activate.bat`. Replace `<MINICONDA_FOLDER>` with that installation folder's path, keep the quotes, then run the setup commands above.
 
 ```bat
-call "D:\miniconda\Scripts\activate.bat"
-conda activate aim-trial
+call "<MINICONDA_FOLDER>\Scripts\activate.bat"
 ```
 
 Check the selected Python executable and required imports:
@@ -222,10 +223,11 @@ A direct connection to the robot's access point can leave the computer without i
 
 ## 6. Start and configure the dashboard
 
-From an activated `aim-trial` CMD terminal:
+If your `aim-trial` terminal is still open in `desktop_app` from step 1, run `python -u routine_app_v3_3_trial.py` there. In a new Miniconda Prompt or Conda-enabled CMD terminal, use the same `desktop_app` folder path from step 1 in place of `<DESKTOP_APP_FOLDER>`.
 
 ```bat
-cd /d "D:\Learning Resource\INT 4098 Group Project\desktop_app"
+conda activate aim-trial
+cd /d "<DESKTOP_APP_FOLDER>"
 python -u routine_app_v3_3_trial.py
 ```
 
@@ -277,7 +279,7 @@ A confirmed target resumes transport. A completed, unsuccessful search runs the 
 
 ## Troubleshooting
 
-- **`conda` is not recognized:** use Miniconda Prompt, or call the installation's `Scripts\activate.bat` from CMD before activating `aim-trial`.
+- **`conda` is not recognized:** open Miniconda Prompt or follow the activation instructions in [step 1](#1-set-up-the-conda-environment).
 - **`pip install -e .` cannot find a Python project:** change to `desktop_app`, which contains `setup.py`.
 - **NodeMCU USB is unavailable:** close Arduino Serial Monitor and other programs using the same port, check the USB data cable, and refresh the port list.
 - **`ZONE UNKNOWN` persists:** check that the uploaded sketch is the `receiving_zone_ir` version, then check wiring, supply compatibility, and stable sensor output.
